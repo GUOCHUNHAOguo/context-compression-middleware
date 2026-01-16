@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "context-compression-middleware"
+version = "0.1.0"
+description = "A smart context compression middleware for LLM-based agents"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Manus AI", email = "contact@manus.im"}
+]
+keywords = [
+    "llm",
+    "context",
+    "compression",
+    "agent",
+    "middleware",
+    "openai",
+    "anthropic",
+    "langchain",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "tiktoken>=0.5.0",
+    "openai>=1.0.0",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.18.0"]
+all = [
+    "anthropic>=0.18.0",
+    "pyyaml>=6.0",
+    "redis>=5.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/manus-ai/context-compression-middleware"
+Documentation = "https://github.com/manus-ai/context-compression-middleware#readme"
+Repository = "https://github.com/manus-ai/context-compression-middleware"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["context_middleware*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
